@@ -26,7 +26,7 @@
 | **المحرك** | Unity 2022.3.62f3 (Mono) |
 | **الإصدار** | v1.0.0 — 2026-12-30 |
 | **نصوص معرّبة** | 2,723 نصًا (1,989 قوائم وواجهة · 364 وصف عنصر · 320 مهمة · 26 خيارًا · 24 نصًا عامًا) |
-| **حجم حزمة ZIP** | 37.6 م.ب (39,472,880 بايت) |
+| **حجم حزمة ZIP** | 37.7 م.ب (39,490,950 بايت) |
 | **صيغة التوزيع** | لانشر مستقل `CozyGameRestorationArabic.exe` + حزمة ZIP |
 
 ## ما الذي يشمله
@@ -34,7 +34,8 @@
 - القوائم الرئيسية والإعدادات ورسائل اللعب.
 - المهام والقصة وأسماء وأوصاف الأغراض والأثاث والأدوات والخيارات.
 - **رقعة جدول الترجمة** (`localization-string-tables-english(en)_assets_all.bundle`) و10 ملفات بيانات JSON في `StreamingAssets` (قواعد اللعب والأثاث والمهام والإنجازات والأدوات...): 1,561 مدخلًا عربيًا مطبَّقًا ومتحققًا (974 منها في حقول JSON).
-- **تشكيل عربي وترتيب بصري (RTL) داخل المحرك:** إضافة `TMLArabic.dll` مع BepInEx 5 وHarmonyX وخريطة `tml_arabic.tsv` للنصوص المتبقية، مع خط عربي من خطوط النظام (Tahoma) وقت التشغيل دون تضمين ملفات خطوط.
+- **تشكيل عربي وترتيب بصري (RTL) داخل المحرك:** إضافة `TMLArabic.dll` النهائية (39,936 بايت، SHA-256 `5b3de105aa0a6cbc…`) مع BepInEx 5 وHarmonyX وخريطة `tml_arabic.tsv` (118,742 بايت) للنصوص المتبقية، مع خط عربي من خطوط النظام (Tahoma) وقت التشغيل دون تضمين ملفات خطوط.
+- **إصلاحات العرض في الملحق النهائي:** أطلس خط TMP ديناميكي 2048×2048 متعدد الأطلسات (sampling 64) بدل الأطلس الافتراضي الممتلئ، خط `UI.Text` قديم منفصل بحجم 28 (إصلاح الهاء الوسطى في «المهمة»)، fallback لعرض التلميحات وتصغير السطر الواحد، إزالة الفحص الدوري Tick/LateUpdate الذي كان يفسد الحوارات، وإصلاح `NullReferenceException` في `TMP_Localisation.SetTemplate` عبر Harmony prefix.
 - **لانشر عربي مستقل:** يكتشف نسخة Steam تلقائيًا، يتحقق من ملفات الحزمة، يأخذ نسخة احتياطية من كل ملف أصلي، يثبّت التعريب، ويزيله بضغطة.
 - لا يلمس ملفات الحفظ أو تقدم اللاعب، ولا يحتاج Python ولا اتصالًا بالإنترنت.
 
@@ -70,7 +71,7 @@ CozyGameRestorationArabic.exe --uninstall --game "مسار مجلد اللعبة
 certutil -hashfile Cozy_Game_Restoration_ar_v1.0.0.zip SHA256
 ```
 
-البصمة في `SHA256SUMS.txt`: `95065b3bd0cea9f916991fe9f3bf080f38d1d2cb23c5bcc60a94d4460532ed23`
+البصمة في `SHA256SUMS.txt`: `cddd97e44c1f324ec5c78401daf8debe724728451e95429fd8d54c2ab732f9a1`
 
 ## ملاحظات
 
@@ -93,4 +94,4 @@ certutil -hashfile Cozy_Game_Restoration_ar_v1.0.0.zip SHA256
 
 ## English
 
-An Arabic localization for **Cozy Game Restoration** (Steam AppID 3581230, Windows, Unity 2022.3 Mono): menus, UI, quests, story, item/furniture/tool names and descriptions and achievements — 2,723 strings translated into Modern Standard Arabic (1,989 UI/menu, 364 item descriptions, 320 quests, 26 choices, 24 general). The patch updates the Unity Localization English string-table bundle and 10 StreamingAssets JSON databases (1,561 Arabic entries verified) and ships a BepInEx 5 / HarmonyX runtime plugin (`TMLArabic.dll`) with a TSV map for runtime strings, applying Arabic shaping, RTL visual ordering and an OS Arabic font (Tahoma). A standalone Arabic launcher (`CozyGameRestorationArabic.exe`) detects the Steam install, backs up, installs, verifies and removes the patch. No save files are touched; no Python or network connection is required. Unofficial fan localization by The Missing Level. All game assets and names belong to their owners.
+An Arabic localization for **Cozy Game Restoration** (Steam AppID 3581230, Windows, Unity 2022.3 Mono): menus, UI, quests, story, item/furniture/tool names and descriptions and achievements — 2,723 strings translated into Modern Standard Arabic (1,989 UI/menu, 364 item descriptions, 320 quests, 26 choices, 24 general). The patch updates the Unity Localization English string-table bundle and 10 StreamingAssets JSON databases (1,561 Arabic entries verified) and ships the final BepInEx 5 / HarmonyX runtime plugin (`TMLArabic.dll`, 39,936 bytes) with a TSV map (118,742 bytes) for runtime strings, applying Arabic shaping, RTL visual ordering and an OS Arabic font (Tahoma), including a 2048×2048 multi-atlas dynamic TMP font (sampling 64), a separate 28pt legacy UI font, tooltip width fallback, no periodic Tick, and a Harmony prefix fixing the TMP_Localisation.SetTemplate NRE. A standalone Arabic launcher (`CozyGameRestorationArabic.exe`) detects the Steam install, backs up, installs, verifies and removes the patch. No save files are touched; no Python or network connection is required. Unofficial fan localization by The Missing Level. All game assets and names belong to their owners.
